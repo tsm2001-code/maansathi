@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaanSathi</title>
+<meta name="description" content="MaanSathi is a free mental wellbeing companion. Tell the AI how you feel and get gentle, practical suggestions drawn from CBT, DBT, ACT and self-compassion, plus mood check-ins, guided breathing, a thought record journal, a skills toolkit, a safety plan and helplines.">
+<meta name="theme-color" content="#2d1b3d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf1ea,#160e1b);--ink:light-dark(#2a1830,#f6eaf0);--mute:light-dark(#6d586f,#bba7ba);
+--card:light-dark(#ffffff,#221629);--soft:light-dark(#f7e6e0,#2c1d34);--line:light-dark(#ecd9d0,#3b2a46);
+--deep:light-dark(#2d1b3d,#24152f);--on-deep:#fbeef2;--rose:#f4b6c2;--acc:#ff7a61;--acc-ink:#2a1124;
+--m1:#7a72c4;--m2:#5ea4cf;--m3:#e9c46a;--m4:#f4a261;--m5:#ef7a8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px}
+p{margin:0 0 .8em}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+input,textarea,select{font-size:16px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:72px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:700}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button.ghost{background:transparent}
+button:disabled{opacity:.5;cursor:default}
+label{font-weight:700;font-size:15px;display:block;margin:12px 0 6px}
+.small{font-size:14px;color:var(--mute)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,28px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.scroll{overflow-x:auto}
+
+/* header */
+header{background:var(--deep);color:var(--on-deep);position:sticky;top:0;z-index:5}
+.hd{display:flex;align-items:center;gap:16px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Sora,sans-serif;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;color:#e8d3dc}
+nav a[aria-current=page]{background:var(--on-deep);color:#2d1b3d}
+nav a:hover{color:#fff}
+section.view{display:none}section.view.on{display:block}
+
+/* talk */
+.talk{background:var(--deep);color:var(--on-deep);padding-top:clamp(16px,3vw,36px)}
+.talkg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,36px);max-width:1240px;margin:0 auto;align-items:stretch}
+.hero{display:flex;flex-direction:column;gap:14px}
+.hero svg{width:100%;height:auto;border-radius:22px;display:block}
+.hero p{color:#e6d2dc;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;font-weight:600;font-size:15px;background:transparent;border:1.5px solid var(--line);color:inherit}
+.talk .chip{border-color:#6b4f73;color:#fbeef2}
+.talk .chip:hover{background:#3d2650}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chat{background:var(--card);color:var(--ink);border-radius:24px;display:flex;flex-direction:column;height:min(80vh,760px);min-height:520px;overflow:hidden;box-shadow:0 18px 50px #0004}
+.chathd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chathd b{font-family:Sora,sans-serif}
+.dot{width:10px;height:10px;border-radius:50%;background:#58c48a;flex:none}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:86%;padding:12px 16px;border-radius:20px;line-height:1.5}
+.msg p:last-child,.msg ul:last-child{margin-bottom:0}
+.msg ul{margin:0 0 .8em;padding-left:1.2em}
+.msg.a{background:var(--soft);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.u{background:var(--deep);color:var(--on-deep);border-bottom-right-radius:6px;align-self:flex-end;white-space:pre-wrap}
+.msg .tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.msg .tl a{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);text-decoration:none}
+.typing span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:4px;animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{transform:translateY(-5px);opacity:.5}}
+.crisis{display:none;margin:0 18px 10px;padding:12px 14px;border-radius:16px;background:light-dark(#ffe4df,#4a1f26);border:1.5px solid var(--acc);font-size:15px}
+.crisis.on{display:block}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.compose textarea{min-height:48px;max-height:160px;border-radius:22px;resize:none}
+.icon{width:48px;height:48px;padding:0;display:grid;place-items:center;flex:none}
+.icon svg{width:22px;height:22px}
+#mic{display:none}#mic.on{display:grid}#mic.rec{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:0 18px 12px;font-size:14px;color:var(--mute)}
+.opts label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600;font-size:14px}
+.opts input{width:auto}
+.talkfoot{max-width:1240px;margin:16px auto 0;color:#d7c2cd;font-size:14px}
+
+/* mood */
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.face{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:18px;padding:10px 4px;min-height:96px;font-size:14px}
+.face svg{width:46px;height:46px}
+.face[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat b{display:block;font:700 clamp(28px,4vw,40px) Sora,sans-serif;line-height:1.1}
+.stat span{font-size:14px;color:var(--mute)}
+.bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;height:190px;align-items:end;padding-top:8px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:13px;color:var(--mute)}
+.bar i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:var(--line);min-height:6px}
+.hbar{display:grid;grid-template-columns:8em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.hbar i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.entry{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.entry svg{width:36px;height:36px;flex:none}
+.entry div{flex:1}
+.x{min-height:36px;padding:4px 12px;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+
+/* breathe */
+.breathe{display:grid;place-items:center;min-height:360px;position:relative}
+.orb{width:min(70vw,300px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd1c4,var(--acc) 55%,#c24f6b);transform:scale(.55);transition:transform 4s ease-in-out;display:grid;place-items:center;box-shadow:0 0 0 18px color-mix(in srgb,var(--acc) 18%,transparent),0 0 0 40px color-mix(in srgb,var(--acc) 8%,transparent)}
+.orb b{font:700 clamp(18px,2.4vw,24px) Sora,sans-serif;color:#2a1124;text-align:center;transform:scale(1.4)}
+.steps{display:flex;gap:6px;margin:10px 0 16px}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+
+/* journal & tools */
+details.skill{border-top:1px solid var(--line);padding:14px 0}
+details.skill summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:700;font-size:18px}
+details.skill summary::-webkit-details-marker{display:none}
+details.skill summary small{font-weight:600;color:var(--mute);font-size:14px;flex:none}
+details.skill ol{padding-left:1.3em;margin:10px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);margin-right:6px}
+.reframe{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--soft);display:none}
+.reframe.on{display:block}
+.task{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.task input{width:22px;height:22px;flex:none}
+.task span{flex:1}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.line{padding:16px;border-radius:18px;background:var(--soft)}
+.line b{display:block;font:700 26px Sora,sans-serif;margin:4px 0}
+.line a{text-decoration:none}
+.sos{background:var(--deep);color:var(--on-deep)}
+.sos .line{background:#3b2550}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+footer{background:var(--deep);color:#d9c4cf;font-size:14px}
+footer a{color:#fff}
+@media(max-width:900px){.talkg{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:200px;object-fit:cover}.hero .chips{display:none}.chat{height:72vh}}
+@media(max-width:560px){.brand span{display:none}.stats{gap:8px}.bars{gap:3px}.face span{font-size:12px}.msg{max-width:94%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <a class="brand" href="#talk" aria-label="MaanSathi home">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#3d2650"/><path d="M20 9c3 4 4 8 0 14-4-6-3-10 0-14z" fill="#f4b6c2"/><path d="M8 18c5 0 9 2 12 7-6 1-10-2-12-7z" fill="#ff7a61"/><path d="M32 18c-5 0-9 2-12 7 6 1 10-2 12-7z" fill="#ff7a61"/><path d="M10 28h20" stroke="#fbeef2" stroke-width="2" stroke-linecap="round"/></svg>
+   <span>MaanSathi</span>
+  </a>
+  <nav aria-label="Sections">
+   <a href="#talk">Talk</a><a href="#checkin">Check in</a><a href="#breathe">Breathe</a><a href="#journal">Journal</a><a href="#tools">Toolkit</a><a href="#help">Get help</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- TALK -->
+<section class="view talk band" id="v-talk">
+ <div class="talkg">
+  <div class="hero">
+   <svg viewBox="0 0 400 260" role="img" aria-label="A person sitting by a still lake at dusk, a lotus floating near them">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2a5e"/><stop offset="1" stop-color="#f29a8e"/></linearGradient>
+     <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c97c8c"/><stop offset="1" stop-color="#3a2148"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#ffe9d6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9d6" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="260" fill="url(#sky)"/>
+    <circle cx="282" cy="92" r="70" fill="url(#glow)"/>
+    <circle cx="282" cy="92" r="26" fill="#ffe7d2"/>
+    <circle cx="60" cy="40" r="1.6" fill="#fff"/><circle cx="130" cy="26" r="1.2" fill="#fff"/><circle cx="200" cy="48" r="1" fill="#fff"/><circle cx="350" cy="30" r="1.4" fill="#fff"/>
+    <path d="M0 150 C60 110 110 120 160 138 S260 112 310 126 S380 118 400 128 V170 H0z" fill="#b8708a" opacity=".55"/>
+    <path d="M0 162 C50 138 120 146 180 156 S300 140 400 150 V176 H0z" fill="#7d4870"/>
+    <rect y="170" width="400" height="90" fill="url(#lake)"/>
+    <ellipse cx="282" cy="190" rx="22" ry="3" fill="#ffe7d2" opacity=".7"/>
+    <ellipse cx="282" cy="204" rx="14" ry="2" fill="#ffe7d2" opacity=".45"/>
+    <ellipse cx="282" cy="216" rx="8" ry="1.6" fill="#ffe7d2" opacity=".3"/>
+    <path d="M0 214 C30 200 70 198 112 206 C130 210 140 220 140 260 H0z" fill="#2a1634"/>
+    <path d="M0 230 C40 222 90 224 140 240 V260 H0z" fill="#1f0f28"/>
+    <!-- seated figure -->
+    <g fill="#1d0e26">
+     <circle cx="78" cy="158" r="11"/>
+     <path d="M66 170 C64 186 62 198 60 206 H98 C96 196 94 184 90 170 C84 166 72 166 66 170z"/>
+     <path d="M58 206 C66 200 84 200 104 204 L104 210 H56z"/>
+    </g>
+    <path d="M70 158 a9 9 0 0 1 16 -4" stroke="#f4b6c2" stroke-width="1.6" fill="none" opacity=".7"/>
+    <!-- lotus -->
+    <g transform="translate(205 222)">
+     <ellipse cx="0" cy="8" rx="34" ry="6" fill="#2f6b5a"/>
+     <path d="M0 -18 C8 -8 8 2 0 8 C-8 2 -8 -8 0 -18z" fill="#f7c6d0"/>
+     <path d="M-4 8 C-20 4 -24 -6 -20 -12 C-10 -8 -4 0 -4 8z" fill="#f29aae"/>
+     <path d="M4 8 C20 4 24 -6 20 -12 C10 -8 4 0 4 8z" fill="#f29aae"/>
+     <path d="M-6 8 C-26 10 -32 2 -32 -2 C-20 -2 -10 2 -6 8z" fill="#e07790"/>
+     <path d="M6 8 C26 10 32 2 32 -2 C20 -2 10 2 6 8z" fill="#e07790"/>
+    </g>
+    <path d="M230 242 h60 M300 236 h30 M160 250 h50" stroke="#f4b6c2" stroke-width="1.4" opacity=".35" stroke-linecap="round"/>
+   </svg>
+   <h1>How is your mind today?</h1>
+   <p>Tell MaanSathi what you are feeling, in any words or language. It listens first, then offers small, practical steps drawn from therapies that are well studied, like CBT, DBT, ACT and self-compassion.</p>
+   <div class="chips" id="starters"></div>
+  </div>
+
+  <div class="chat" aria-label="Conversation with MaanSathi">
+   <div class="chathd"><span class="dot"></span><div style="flex:1"><b>MaanSathi</b><div class="small">Your companion for the mind</div></div><button class="ghost x" id="newchat" type="button">New chat</button></div>
+   <div class="log" id="log" aria-live="polite">
+    <div class="msg a" id="greet"><p>Hi, I am MaanSathi. This is a calm, private space to say what is on your mind. There is no right way to begin: a word like "tired", a whole story, or just "I don't know" is enough.</p><p>What are you feeling right now?</p></div>
+   </div>
+   <div class="crisis" id="crisis" role="alert"><b>You don't have to carry this alone.</b> If you might act on thoughts of ending your life or hurting yourself, please contact someone now: India Tele-MANAS 14416, Pakistan Umang 0311 7786264, US/Canada 988, UK & Ireland Samaritans 116 123, or your local emergency number (112, 1122, 911, 999). <a href="#help">See all helplines and your safety plan</a>.</div>
+   <div class="opts"><label><input type="checkbox" id="share" checked> Let MaanSathi see my recent check-ins</label><span>Replies come from Google's free Gemini AI, which may review chats to improve its service, so please leave out names, addresses and other identifying details.</span></div>
+   <form class="compose" id="compose">
+    <textarea id="input" rows="1" placeholder="Type how you feel…" aria-label="Your message"></textarea>
+    <button class="icon ghost" type="button" id="mic" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="icon pri" type="submit" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </form>
+  </div>
+ </div>
+ <p class="talkfoot">MaanSathi is an AI companion for everyday emotional support, not a therapist, doctor or emergency service. It can make mistakes. For ongoing distress, please also reach a qualified professional.</p>
+</section>
+
+<!-- CHECK IN -->
+<section class="view band" id="v-checkin">
+ <div class="wrap grid2">
+  <form class="card" id="moodform">
+   <h2>Daily check-in</h2>
+   <p class="small">Naming a feeling precisely is a skill in itself; it tends to make the feeling easier to handle.</p>
+   <label>Overall mood</label>
+   <div class="faces" id="faces"></div>
+   <label>What emotions are here? <span class="small">Pick any</span></label>
+   <div class="chips" id="emos"></div>
+   <div class="grid2" style="gap:12px">
+    <div><label for="energy">Energy: <span id="ev">3</span> of 5</label><input type="range" id="energy" min="1" max="5" value="3" style="padding:0;border:0"></div>
+    <div><label for="sleep">Hours slept</label><input type="number" id="sleep" min="0" max="16" step="0.5" placeholder="e.g. 7"></div>
+   </div>
+   <label for="note">What's behind it? <span class="small">Optional</span></label>
+   <textarea id="note" placeholder="A sentence or two about your day"></textarea>
+   <div class="row" style="margin-top:14px"><button class="pri" type="submit">Save check-in</button><button type="button" id="talkmood">Save and talk about it</button></div>
+  </form>
+  <div class="card">
+   <h2 id="insighthd">Your last two weeks</h2>
+   <div id="insights"></div>
+  </div>
+ </div>
+</section>
+
+<!-- BREATHE -->
+<section class="view band" id="v-breathe">
+ <div class="wrap grid2">
+  <div class="card">
+   <h2>Breathe</h2>
+   <p class="small">Slow breathing with a longer out-breath calms the body's stress response within a minute or two.</p>
+   <div class="chips" id="patterns"></div>
+   <div class="breathe"><div class="orb" id="orb"><b id="phase">Ready</b></div></div>
+   <div class="row" style="justify-content:center">
+    <select id="mins" aria-label="Session length" style="width:auto"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option></select>
+    <button class="pri" id="bstart" type="button">Start</button>
+   </div>
+   <p class="small" id="bdesc" style="text-align:center;margin-top:12px"></p>
+  </div>
+  <div class="card">
+   <h2>5-4-3-2-1 grounding</h2>
+   <p class="small">For panic, flashbacks or racing thoughts: bring your attention back to the room through your senses.</p>
+   <div class="steps" id="gsteps"></div>
+   <div id="ground"></div>
+  </div>
+ </div>
+</section>
+
+<!-- JOURNAL -->
+<section class="view band" id="v-journal">
+ <div class="wrap grid2">
+  <form class="card" id="tr">
+   <h2>Thought record</h2>
+   <p class="small">A core CBT tool: slow a painful thought down, check it against the facts, and find a fairer way to see things.</p>
+   <label for="t-sit">Situation: what happened?</label><textarea id="t-sit" placeholder="Where were you, who was there, what happened"></textarea>
+   <label for="t-thought">Automatic thought</label><textarea id="t-thought" placeholder="What went through your mind?"></textarea>
+   <div class="grid2" style="gap:12px">
+    <div><label for="t-emo">Emotion</label><input id="t-emo" placeholder="e.g. anxious, ashamed"></div>
+    <div><label for="t-before">How strong? <span id="t-bv">70</span>%</label><input type="range" id="t-before" min="0" max="100" step="5" value="70" style="padding:0;border:0"></div>
+   </div>
+   <label>Thinking traps you notice</label>
+   <div class="chips" id="traps"></div>
+   <label for="t-for">Evidence that supports the thought</label><textarea id="t-for"></textarea>
+   <label for="t-against">Evidence that doesn't fit it</label><textarea id="t-against" placeholder="What would you tell a friend in this situation?"></textarea>
+   <label for="t-bal">A more balanced thought</label><textarea id="t-bal"></textarea>
+   <label for="t-after">Emotion strength now: <span id="t-av">40</span>%</label><input type="range" id="t-after" min="0" max="100" step="5" value="40" style="padding:0;border:0">
+   <div class="row" style="margin-top:14px"><button type="button" id="reframebtn">Help me reframe</button><button class="pri" type="submit">Save record</button></div>
+   <div class="reframe" id="reframe" aria-live="polite"></div>
+  </form>
+  <div style="display:grid;gap:20px;align-content:start">
+   <form class="card" id="grat">
+    <h2>Three good things</h2>
+    <p class="small">Each evening, write three things that went well and why. Small counts: tea that was hot, a kind message.</p>
+    <input id="g1" aria-label="Good thing 1" placeholder="1."><input id="g2" aria-label="Good thing 2" placeholder="2." style="margin-top:8px"><input id="g3" aria-label="Good thing 3" placeholder="3." style="margin-top:8px">
+    <div class="row" style="margin-top:12px"><button class="pri" type="submit">Save today</button></div>
+    <div id="glist"></div>
+   </form>
+   <div class="card"><h3>Past thought records</h3><div id="trlist"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="view band" id="v-tools">
+ <div class="wrap grid2">
+  <div class="card">
+   <h2>Skills toolkit</h2>
+   <p class="small">Short, practical skills from evidence-based therapies. Open one to see the steps, or practise it with MaanSathi.</p>
+   <div id="skills"></div>
+  </div>
+  <div class="card">
+   <h2>Small steps planner</h2>
+   <p class="small">When mood is low, waiting to feel motivated rarely works; acting first often brings the mood after. Plan a few small things that bring pleasure, a sense of achievement, or connection.</p>
+   <form class="row" id="taskform"><input id="tasktext" placeholder="e.g. Walk to the corner shop" style="flex:1 1 220px"><select id="taskkind" aria-label="Kind of activity" style="width:auto"><option>Pleasure</option><option>Achievement</option><option>Connection</option><option>Body</option></select><button class="pri" type="submit">Add</button></form>
+   <div class="chips" id="ideas" style="margin:12px 0"></div>
+   <div id="tasks"></div>
+  </div>
+ </div>
+</section>
+
+<!-- HELP -->
+<section class="view" id="v-help">
+ <div class="band sos">
+  <div class="wrap">
+   <h2>If you are in danger right now</h2>
+   <p>Call your local emergency number, or reach a crisis line below. They are free and confidential. If calling feels too hard, tell one trusted person: "I'm not safe and I need you."</p>
+   <div class="lines" id="lines"></div>
+   <p class="small" style="color:#d9c4cf;margin-top:14px">Somewhere else? <a href="https://findahelpline.com">findahelpline.com</a> lists free helplines by country.</p>
+  </div>
+ </div>
+ <div class="band">
+  <form class="wrap card" id="safety">
+   <h2>My safety plan</h2>
+   <p class="small">Built on the Stanley–Brown safety planning approach. Fill it in on a calmer day, so it is ready on a hard one. Steps go from things you can do alone to reaching others.</p>
+   <div class="grid2" id="sp" style="gap:4px 20px"></div>
+   <div class="row" style="margin-top:14px"><button class="pri" type="submit">Save plan</button><button type="button" id="copyplan">Copy plan</button></div>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>MaanSathi</b> means "companion of the mind". It offers self-help support, not diagnosis or treatment. Your check-ins, journal, plans and chat are saved only in this browser, on this device; nobody else can see them. Messages you send in Talk are passed to Google's Gemini AI to write replies.</p>
+  <p>In an emergency: 112 (India, EU), 1122 (Pakistan), 911 (US), 999 (UK).</p>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* ---------- storage: this browser only (localStorage) ---------- */
+const LS='maansathi.v1';let D={};
+try{D=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){D={}}
+const saveLS=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(e){}};
+const put=(id,o)=>{o.id=id;o.u=Date.now();D[id]=o;saveLS()};
+const del=id=>{delete D[id];saveLS()};
+const all=t=>Object.values(D).filter(o=>o&&o.t===t).sort((a,b)=>b.ts-a.ts);
+
+/* ---------- data ---------- */
+const MOODS=[{n:'Very low',c:'var(--m1)'},{n:'Low',c:'var(--m2)'},{n:'Okay',c:'var(--m3)'},{n:'Good',c:'var(--m4)'},{n:'Great',c:'var(--m5)'}];
+const face=(l,s)=>{const y=25+(l-3)*3.2;return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${MOODS[l-1].c}"/><circle cx="14" cy="16" r="2.2" fill="#2a1830"/><circle cx="26" cy="16" r="2.2" fill="#2a1830"/><path d="M12 ${25} Q20 ${y+ (l-3)*2.4} 28 25" stroke="#2a1830" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`};
+const EMOS=['Calm','Happy','Grateful','Hopeful','Proud','Loved','Excited','Content','Tired','Bored','Lonely','Sad','Hurt','Anxious','Worried','Stressed','Overwhelmed','Restless','Irritable','Angry','Frustrated','Ashamed','Guilty','Numb'];
+const STARTERS=['I feel anxious and can\'t stop overthinking','I can\'t sleep properly','I feel lonely','Studies or work feel overwhelming','I feel low and unmotivated','I\'m angry with someone close to me','There is pressure from my family','I just want to vent'];
+const TRAPS=['All-or-nothing','Catastrophising','Mind reading','Fortune telling','Should statements','Labelling','Emotional reasoning','Personalising','Overgeneralising','Mental filter','Discounting positives','Comparing'];
+const PATTERNS=[
+ {k:'calm',n:'Calm breathing',d:'In 5 seconds, out 5 seconds: about six breaths a minute, a pace linked to steadier heart rhythm.',p:[['Breathe in',5],['Breathe out',5]]},
+ {k:'box',n:'Box breathing',d:'Four equal sides of 4 seconds. Steadying when you need focus.',p:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]},
+ {k:'478',n:'4-7-8',d:'In for 4, hold for 7, out slowly for 8. Helpful before sleep.',p:[['Breathe in',4],['Hold',7],['Breathe out',8]]},
+ {k:'sigh',n:'Double sigh',d:'Two inhales through the nose, then a long sigh out of the mouth. A fast reset when stressed.',p:[['Breathe in',2],['Sip in more',1],['Long sigh out',6]]}];
+const GROUND=[[5,'things you can see','e.g. the blue cup'],[4,'things you can feel or touch','e.g. my feet on the floor'],[3,'things you can hear','e.g. a fan humming'],[2,'things you can smell','e.g. soap on my hands'],[1,'thing you can taste, or one kind sentence to yourself','e.g. I am safe in this moment']];
+const SKILLS=[
+ {n:'TIPP: cool down fast',f:'DBT',w:'Emotion is at 8/10 or higher',s:['Temperature: hold cold water or ice on your face for 30 seconds, holding your breath briefly. This triggers the body\'s calming dive reflex.','Intense exercise: 5–10 minutes of fast walking, stairs or jumping to burn off the surge.','Paced breathing: breathe out longer than you breathe in, for 2 minutes.','Paired muscle relaxation: tense each muscle group as you breathe in, release as you breathe out.'],note:'Skip the cold-water step if you have a heart condition or an eating disorder, unless a doctor says it is fine.'},
+ {n:'STOP before reacting',f:'DBT',w:'You are about to say or do something you may regret',s:['Stop: freeze for a moment. Don\'t move or speak.','Take a step back: one slow breath, or step out of the room.','Observe: what am I feeling, thinking, and what is actually happening?','Proceed mindfully: what action fits my goals and values here?']},
+ {n:'Opposite action',f:'DBT',w:'An emotion pushes you toward something that keeps it going',s:['Name the emotion and the urge (sadness: withdraw; fear: avoid; anger: attack).','Check the facts: does the emotion fit the situation, and is acting on it helpful?','If not, do the opposite, all the way: reach out instead of withdrawing, approach instead of avoiding, be gently kind instead of attacking.','Notice what happens to the emotion afterwards.']},
+ {n:'Self-compassion break',f:'Compassion-focused',w:'You are being hard on yourself',s:['Mindfulness: "This is a moment of suffering. This hurts."','Common humanity: "Suffering is part of being human. Others feel this too."','Kindness: hand on your heart, and say "May I be kind to myself", or what you would say to a dear friend.']},
+ {n:'Unhooking from thoughts',f:'ACT',w:'A thought keeps grabbing you',s:['Notice the thought, then add: "I\'m having the thought that…"','Then: "I notice I\'m having the thought that…"','Imagine putting each thought on a leaf floating down a stream, and let it pass at its own pace.','Return attention to what you are doing right now.']},
+ {n:'Values compass',f:'ACT',w:'You feel lost or stuck',s:['Pick an area: family, friends, work or study, health, faith or meaning, growth, fun.','Ask: what kind of person do I want to be here? (e.g. caring, brave, honest)','Choose one tiny action this week that moves toward that value, even if anxiety comes along.']},
+ {n:'Worry time',f:'CBT',w:'Worry fills the whole day',s:['Set a daily 15-minute "worry time", the same time each day, not near bedtime.','When a worry pops up outside it, jot it down and tell yourself "Later."','In worry time, sort each worry: can I act on it? Make a next step. If not, practise letting it go.']},
+ {n:'Sleep reset',f:'CBT-I',w:'Trouble falling or staying asleep',s:['Get up at the same time every day, weekends too.','Use the bed only for sleep (and intimacy). No scrolling in bed.','If you are awake for about 20 minutes, get up, do something calm in dim light, and return when sleepy.','Cut caffeine after midday; get daylight in the morning; keep the last hour screen-light.']},
+ {n:'Problem solving',f:'Problem-solving therapy',w:'A real problem feels too big',s:['Define the problem in one specific sentence.','Brainstorm every possible solution without judging.','Weigh pros and cons; pick one to try.','Break it into steps, do the first one, then review how it went.']},
+ {n:'DEAR MAN: asking for what you need',f:'DBT',w:'A hard conversation with family, partner or boss',s:['Describe the facts.','Express how you feel ("I feel…").','Assert what you want clearly.','Reinforce: say how it helps them too.','Stay Mindful of your goal, Appear confident, Negotiate where you can.']}];
+const IDEAS=[['Step outside for 10 minutes','Body'],['Message a friend','Connection'],['Tidy one small surface','Achievement'],['Listen to a favourite song','Pleasure'],['Drink a glass of water','Body'],['Make a cup of chai','Pleasure'],['Reply to one pending task','Achievement'],['Call a family member','Connection']];
+const LINES=[['India','Tele-MANAS','14416','24/7, many languages. Also 1-800-891-4416'],['Pakistan','Umang helpline','0311 7786264','24/7 mental health support'],['US & Canada','988 Suicide & Crisis Lifeline','988','Call or text, 24/7'],['UK & Ireland','Samaritans','116 123','24/7, free'],['Australia','Lifeline','13 11 14','24/7'],['Emergency','Local emergency number','112 · 1122 · 911 · 999','India/EU 112, Pakistan 1122, US 911, UK 999']];
+const SP=[['warn','Warning signs that a crisis may be coming','Thoughts, moods, situations'],['cope','Things I can do on my own to feel calmer','e.g. walk, shower, breathing, music'],['places','People and places that give me a healthy distraction','e.g. the park, a cousin\'s house'],['people','People I can ask for help','Names and numbers'],['pros','Professionals and helplines','My doctor or therapist, Tele-MANAS 14416…'],['safe','Making my surroundings safer','What I can remove or give to someone to keep'],['reason','My reasons for living','The people, hopes and things that matter to me']];
+
+/* ---------- routing ---------- */
+const VIEWS=['talk','checkin','breathe','journal','tools','help'];
+const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'talk';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v!=='talk')scrollTo(0,0)};
+addEventListener('hashchange',route);
+
+/* ---------- AI companion ---------- */
+
+const CRISIS=/(suicid|kill(ing)?\s*my\s*self|end(ing)?\s+(my\s+life|it\s+all)|want(ed)?\s+to\s+die|don'?t\s+want\s+to\s+(live|be\s+alive|wake\s+up)|self[-\s]?harm|cut(ting)?\s+myself|hurt(ing)?\s+myself|overdose|no\s+reason\s+to\s+live|better\s+off\s+dead|khud\s?ku?shi|marna\s+chaht|mar\s+jana\s+chaht|jeena\s+nahi\s+chaht|zindagi\s+khatam)/i;
+const TOOLMAP={breathe:['Open breathing','#breathe'],grounding:['Try 5-4-3-2-1 grounding','#breathe'],'thought-record':['Open a thought record','#journal'],gratitude:['Three good things','#journal'],mood:['Do a check-in','#checkin'],activities:['Plan small steps','#tools'],skills:['Open the toolkit','#tools'],'safety-plan':['My safety plan','#help']};
+
+let chat=(D.chat&&Array.isArray(D.chat.msgs))?D.chat.msgs.slice():[];
+let busy=false;
+/* Ask the site's own backend (/api/chat), which calls the AI with the server's key, and stream the reply. */
+async function ask(payload,onText){
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ if(!r.ok){const e=new Error('http '+r.status);e.code=r.status===429?'rate_limited':'error';throw e}
+ const rd=r.body.getReader(),dec=new TextDecoder();let t='';
+ for(;;){const {value,done}=await rd.read();if(done)break;t+=dec.decode(value,{stream:true});if(t.trim())onText(t)}
+ if(!t.trim()){const e=new Error('empty');e.code='error';throw e}
+ return t}
+const errMsg=e=>e&&e.code==='rate_limited'?'MaanSathi has had a lot of messages just now. Please wait a minute and try again.':location.protocol==='file:'?'The AI chat works once the website is running (on Vercel, or locally with npm start). Opened as a plain file, only the other tools work.':'Something went wrong while replying. Please check your connection and try sending that again.';
+
+const split=t=>{const m=String(t).match(/\n?\s*TOOLS:\s*([a-z\-,\s]+)\s*$/i);return m?{body:t.slice(0,m.index),tools:m[1].split(',').map(x=>x.trim().toLowerCase()).filter(x=>TOOLMAP[x]).slice(0,2)}:{body:t,tools:[]}};
+const fmt=t=>{const {body,tools}=split(t);let h='',ul=false;
+ for(const raw of esc(body).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').split('\n')){const m=raw.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);
+  if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(raw.trim())h+='<p>'+raw+'</p>'}}
+ if(ul)h+='</ul>';
+ if(tools.length)h+='<div class="tl">'+tools.map(k=>`<a href="${TOOLMAP[k][1]}">${TOOLMAP[k][0]}</a>`).join('')+'</div>';
+ return h};
+const log=$('#log');
+const bottom=()=>{log.scrollTop=log.scrollHeight};
+const renderChat=()=>{log.querySelectorAll('.msg:not(#greet)').forEach(e=>e.remove());
+ for(const m of chat){const d=document.createElement('div');d.className='msg '+(m.r==='user'?'u':'a');if(m.r==='user')d.textContent=m.c;else d.innerHTML=fmt(m.c);log.append(d)}
+ bottom()};
+const saveChat=()=>{chat=chat.slice(-40);put('chat',{t:'chat',ts:Date.now(),msgs:chat})};
+
+const context=()=>{const now=new Date();let c=`Context: it is ${now.toLocaleDateString(undefined,{weekday:'long'})}, ${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')} local time.`;
+ if($('#share').checked){const ms=all('mood').slice(0,6);if(ms.length)c+=' Their recent check-ins (newest first): '+ms.map(m=>`${dk(m.ts)}: mood ${MOODS[m.mood-1].n}${m.emos&&m.emos.length?' ('+m.emos.join(', ')+')':''}${m.sleep?', slept '+m.sleep+'h':''}${m.note?', note: "'+m.note.slice(0,160)+'"':''}`).join('; ')+'. Use this only if relevant; don\'t recite it.'}
+ return c};
+const buildMsgs=()=>{let h=chat.slice(-20).map(m=>({role:m.r,content:m.c}));while(h.length&&h[0].role!=='user')h.shift();
+ return h};
+
+async function send(text){text=String(text||'').trim();if(!text||busy)return;
+ location.hash!=='#talk'&&(location.hash='talk');
+ chat.push({r:'user',c:text,ts:Date.now()});renderChat();$('#input').value='';grow();
+ if(CRISIS.test(text))$('#crisis').classList.add('on');
+ const b=document.createElement('div');b.className='msg a';log.append(b);
+ busy=true;$('#send').disabled=true;b.innerHTML='<span class="typing" aria-label="MaanSathi is typing"><span></span><span></span><span></span></span>';bottom();
+ try{const reply=await ask({messages:buildMsgs(),context:context()},t=>{b.innerHTML=fmt(t);bottom()});
+  chat.push({r:'assistant',c:reply,ts:Date.now()});saveChat();b.innerHTML=fmt(reply)}
+ catch(e){b.innerHTML='<p>'+errMsg(e)+'</p>';chat.pop()}
+ busy=false;$('#send').disabled=false;bottom()}
+
+const inp=$('#input');
+const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,160)+'px'};
+inp.addEventListener('input',grow);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(inp.value)}});
+$('#compose').addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
+$('#starters').innerHTML=STARTERS.map(s=>`<button class="chip" type="button">${esc(s)}</button>`).join('');
+$('#starters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)send(b.textContent)});
+$('#newchat').addEventListener('click',()=>{if(!chat.length)return;chat=[];put('chat',{t:'chat',ts:Date.now(),msgs:[]});$('#crisis').classList.remove('on');renderChat();toast('Started a fresh conversation')});
+
+/* dictation */
+/* Voice typing with the browser's own speech recognition (Chrome, Edge, Safari). Hidden where unsupported. */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+const setMic=on=>{listening=on;$('#mic').classList.toggle('rec',on);$('#mic').setAttribute('aria-label',on?'Stop listening':'Speak instead of typing')};
+if(SR){$('#mic').classList.add('on');
+ $('#mic').addEventListener('click',()=>{if(listening){rec&&rec.stop();return}
+  rec=new SR();rec.lang=navigator.language||'en-IN';rec.interimResults=false;rec.continuous=true;
+  rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal){inp.value=(inp.value?inp.value.trimEnd()+' ':'')+e.results[i][0].transcript.trim();grow()}};
+  rec.onend=()=>setMic(false);rec.onerror=()=>setMic(false);
+  try{rec.start();setMic(true)}catch(err){setMic(false)}})}
+
+/* ---------- check-in ---------- */
+let mood=0,emos=new Set();
+$('#faces').innerHTML=MOODS.map((m,i)=>`<button type="button" class="face" data-l="${i+1}" aria-pressed="false">${face(i+1)}<span>${m.n}</span></button>`).join('');
+$('#faces').addEventListener('click',e=>{const b=e.target.closest('.face');if(!b)return;mood=+b.dataset.l;document.querySelectorAll('.face').forEach(f=>f.setAttribute('aria-pressed',f===b))});
+$('#emos').innerHTML=EMOS.map(x=>`<button type="button" class="chip" aria-pressed="false">${x}</button>`).join('');
+$('#emos').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?emos.add(b.textContent):emos.delete(b.textContent)});
+$('#energy').addEventListener('input',e=>$('#ev').textContent=e.target.value);
+const saveMood=talk=>{if(!mood){toast('Pick an overall mood first');return null}
+ const ts=Date.now(),o={t:'mood',ts,mood,emos:[...emos],energy:+$('#energy').value,sleep:parseFloat($('#sleep').value)||0,note:$('#note').value.trim()};
+ put('m'+ts,o);mood=0;emos.clear();$('#moodform').reset();$('#ev').textContent='3';
+ document.querySelectorAll('#faces .face,#emos .chip').forEach(b=>b.setAttribute('aria-pressed','false'));
+ renderMood();toast('Check-in saved');return o};
+$('#moodform').addEventListener('submit',e=>{e.preventDefault();saveMood()});
+$('#talkmood').addEventListener('click',()=>{const o=saveMood();if(!o)return;
+ send(`I just checked in. Overall mood: ${MOODS[o.mood-1].n}.${o.emos.length?' Feeling '+o.emos.join(', ').toLowerCase()+'.':''}${o.note?' '+o.note:''}`)});
+
+const streak=ms=>{const days=new Set(ms.map(m=>dk(m.ts)));let n=0,d=new Date();if(!days.has(dk(d)))d.setDate(d.getDate()-1);while(days.has(dk(d))){n++;d.setDate(d.getDate()-1)}return n};
+function renderMood(){const ms=all('mood'),el=$('#insights');
+ if(!ms.length){el.innerHTML=`<div class="empty"><p><b>No check-ins yet.</b></p><p>Save your first one and a 14-day picture of your mood, your streak and your most frequent emotions will appear here.</p></div>`;return}
+ const now=Date.now(),wk=ms.filter(m=>now-m.ts<7*864e5),avg=wk.length?(wk.reduce((a,m)=>a+m.mood,0)/wk.length):0;
+ const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d),xs=ms.filter(m=>dk(m.ts)===k);days.push({d,v:xs.length?xs.reduce((a,m)=>a+m.mood,0)/xs.length:0})}
+ const cnt={};ms.filter(m=>now-m.ts<30*864e5).forEach(m=>(m.emos||[]).forEach(x=>cnt[x]=(cnt[x]||0)+1));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=top.length?top[0][1]:1;
+ el.innerHTML=`<div class="stats"><div class="stat"><b>${wk.length?MOODS[Math.round(avg)-1].n:'–'}</b><span>7-day average${wk.length?' ('+avg.toFixed(1)+' of 5)':''}</span></div><div class="stat"><b>${streak(ms)}</b><span>day streak</span></div><div class="stat"><b>${ms.length}</b><span>check-ins in all</span></div></div>
+ <div class="bars" role="img" aria-label="Average mood for each of the last 14 days">${days.map(x=>`<div class="bar" title="${x.d.toDateString()}${x.v?': '+MOODS[Math.round(x.v)-1].n:''}"><i style="height:${x.v?x.v/5*100:3}%;${x.v?'background:'+MOODS[Math.round(x.v)-1].c:''}"></i>${x.d.toLocaleDateString(undefined,{weekday:'narrow'})}</div>`).join('')}</div>
+ ${top.length?`<h3 style="margin-top:22px">Most frequent emotions, last 30 days</h3>${top.map(([k,v])=>`<div class="hbar"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><span>${v}</span></div>`).join('')}`:''}
+ <h3 style="margin-top:22px">Recent check-ins</h3>${ms.slice(0,6).map(m=>`<div class="entry">${face(m.mood)}<div><b>${MOODS[m.mood-1].n}</b> <span class="small">${new Date(m.ts).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</span><div class="small">${esc((m.emos||[]).join(', '))}${m.sleep?' · slept '+m.sleep+'h':''} · energy ${m.energy}/5</div>${m.note?`<div>${esc(m.note)}</div>`:''}</div><button class="x ghost" type="button" data-del="${esc(m.id)}">Delete</button></div>`).join('')}`}
+$('#insights').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){del(b.dataset.del);renderMood();toast('Check-in deleted')}});
+
+/* ---------- breathe ---------- */
+let pat=PATTERNS[0],btimer=null,bend=0;
+$('#patterns').innerHTML=PATTERNS.map((p,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="${i===0}">${p.n}</button>`).join('');
+$('#bdesc').textContent=pat.d;
+$('#patterns').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pat=PATTERNS[+b.dataset.i];$('#bdesc').textContent=pat.d;document.querySelectorAll('#patterns .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));if(btimer)startB()});
+const orb=$('#orb'),ph=$('#phase');
+const stopB=(msg)=>{clearTimeout(btimer);btimer=null;orb.style.transitionDuration='1.2s';orb.style.transform='scale(.55)';ph.textContent=msg||'Ready';$('#bstart').textContent='Start'};
+function startB(){clearTimeout(btimer);bend=Date.now()+(+$('#mins').value)*60000;$('#bstart').textContent='Stop';let i=0;
+ const step=()=>{if(Date.now()>=bend){stopB('Well done');put('b'+Date.now(),{t:'breath',ts:Date.now(),p:pat.k});return}
+  const [name,sec]=pat.p[i%pat.p.length];orb.style.transitionDuration=sec+'s';
+  if(/in|Sip/.test(name))orb.style.transform=name.startsWith('Sip')?'scale(1.08)':'scale(1)';else if(/out/.test(name))orb.style.transform='scale(.55)';
+  let left=Math.ceil(sec);ph.textContent=name+' '+left;const tick=setInterval(()=>{left--;if(left>0&&btimer)ph.textContent=name+' '+left;else clearInterval(tick)},1000);
+  i++;btimer=setTimeout(step,sec*1000)};
+ btimer=1;step()}
+$('#bstart').addEventListener('click',()=>btimer?stopB():startB());
+
+/* grounding */
+let gi=0;
+function renderG(){$('#gsteps').innerHTML=GROUND.map((_,i)=>`<i class="${i<=gi?'on':''}"></i>`).join('');
+ if(gi>=GROUND.length){$('#ground').innerHTML=`<h3>You're here, in this moment.</h3><p>Notice your breathing now, and how your feet feel on the ground. If the feeling is still strong, try a round of slow breathing, or tell MaanSathi what's happening.</p><div class="row"><button type="button" id="grestart">Start again</button><a href="#talk" style="font-weight:700">Talk to MaanSathi</a></div>`;return}
+ const [n,what,ex]=GROUND[gi];
+ $('#ground').innerHTML=`<h3>Name ${n} ${what}</h3>${Array.from({length:n},(_,k)=>`<input id="g-${gi}-${k}" aria-label="${what} ${k+1}" placeholder="${k===0?esc(ex):''}" style="margin-top:8px">`).join('')}<div class="row" style="margin-top:12px">${gi?'<button type="button" id="gback">Back</button>':''}<button class="pri" type="button" id="gnext">${gi===GROUND.length-1?'Finish':'Next'}</button></div>`}
+$('#ground').addEventListener('click',e=>{if(e.target.id==='gnext')gi++;else if(e.target.id==='gback')gi--;else if(e.target.id==='grestart')gi=0;else return;renderG();const f=$('#ground input');f&&f.focus()});
+
+/* ---------- journal ---------- */
+let traps=new Set();
+$('#traps').innerHTML=TRAPS.map(x=>`<button type="button" class="chip" aria-pressed="false">${x}</button>`).join('');
+$('#traps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?traps.add(b.textContent):traps.delete(b.textContent)});
+$('#t-before').addEventListener('input',e=>$('#t-bv').textContent=e.target.value);
+$('#t-after').addEventListener('input',e=>$('#t-av').textContent=e.target.value);
+const trv=()=>({sit:$('#t-sit').value.trim(),thought:$('#t-thought').value.trim(),emo:$('#t-emo').value.trim(),before:+$('#t-before').value,traps:[...traps],ev1:$('#t-for').value.trim(),ev2:$('#t-against').value.trim(),bal:$('#t-bal').value.trim(),after:+$('#t-after').value});
+$('#reframebtn').addEventListener('click',async()=>{const r=trv(),box=$('#reframe');if(!r.thought){toast('Write the automatic thought first');return}
+ box.classList.add('on');box.innerHTML='<span class="typing"><span></span><span></span><span></span></span>';$('#reframebtn').disabled=true;
+ try{const out=await ask({mode:'reframe',record:r},t=>{box.innerHTML=fmt(t)});box.innerHTML=fmt(out)}
+ catch(e){box.innerHTML='<p>'+errMsg(e)+'</p>'}
+ $('#reframebtn').disabled=false});$('#tr').addEventListener('submit',e=>{e.preventDefault();const r=trv();if(!r.thought&&!r.sit){toast('Write at least the situation or the thought');return}
+ const ts=Date.now();put('t'+ts,Object.assign({t:'thought',ts},r));$('#tr').reset();traps.clear();
+ document.querySelectorAll('#traps .chip').forEach(c=>c.setAttribute('aria-pressed','false'));$('#t-bv').textContent='70';$('#t-av').textContent='40';$('#reframe').classList.remove('on');renderJ();toast('Thought record saved')});
+function renderJ(){const tr=all('thought');
+ $('#trlist').innerHTML=tr.length?tr.slice(0,8).map(r=>`<details class="skill"><summary><span>${esc(r.thought||r.sit).slice(0,80)}</span><small>${new Date(r.ts).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</small></summary>${r.sit?`<p><b>Situation:</b> ${esc(r.sit)}</p>`:''}${r.emo?`<p><b>Emotion:</b> ${esc(r.emo)}, ${r.before}% → ${r.after}%</p>`:''}${r.traps&&r.traps.length?`<p>${r.traps.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${r.ev2?`<p><b>Doesn't fit:</b> ${esc(r.ev2)}</p>`:''}${r.bal?`<p><b>Balanced thought:</b> ${esc(r.bal)}</p>`:''}<button class="x ghost" type="button" data-del="${esc(r.id)}">Delete</button></details>`).join(''):'<p class="small">Saved thought records will appear here.</p>';
+ const g=D['g'+dk(Date.now())];['g1','g2','g3'].forEach((k,i)=>{const el=$('#'+k);if(g&&document.activeElement!==el&&!el.value)el.value=(g.items||[])[i]||''});
+ const gs=all('grat').slice(0,7);
+ $('#glist').innerHTML=gs.length?'<h3 style="margin-top:18px">Recent</h3>'+gs.map(x=>`<div class="entry"><div><b>${new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</b><div class="small">${(x.items||[]).filter(Boolean).map(esc).join(' · ')}</div></div></div>`).join(''):''}
+$('#trlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){del(b.dataset.del);renderJ()}});
+$('#grat').addEventListener('submit',e=>{e.preventDefault();const items=['g1','g2','g3'].map(k=>$('#'+k).value.trim());if(!items.some(Boolean)){toast('Write at least one good thing');return}
+ put('g'+dk(Date.now()),{t:'grat',ts:Date.now(),items});renderJ();toast('Saved. Nice noticing.')});
+
+/* ---------- toolkit ---------- */
+$('#skills').innerHTML=SKILLS.map((k,i)=>`<details class="skill"><summary><span>${k.n}</span><small>${k.f}</small></summary><p class="small">When: ${k.w}</p><ol>${k.s.map(x=>`<li>${x}</li>`).join('')}</ol>${k.note?`<p class="small">${k.note}</p>`:''}<button type="button" data-sk="${i}">Practise with MaanSathi</button></details>`).join('');
+$('#skills').addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b)send(`Can you guide me through "${SKILLS[+b.dataset.sk].n}" step by step, one step at a time, for what I'm dealing with right now?`)});
+$('#ideas').innerHTML=IDEAS.map(([t,k])=>`<button type="button" class="chip" data-k="${k}">${t}</button>`).join('');
+const addTask=(text,kind)=>{const ts=Date.now();put('a'+ts,{t:'act',ts,text,kind,done:false});renderT()};
+$('#ideas').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)addTask(b.textContent,b.dataset.k)});
+$('#taskform').addEventListener('submit',e=>{e.preventDefault();const t=$('#tasktext').value.trim();if(!t)return;addTask(t,$('#taskkind').value);$('#tasktext').value=''});
+function renderT(){const ts=all('act');const done=ts.filter(x=>x.done).length;
+ $('#tasks').innerHTML=ts.length?`<p class="small"><b style="color:var(--ink)">${done} of ${ts.length}</b> done. Each one counts, even the small ones.</p>`+ts.map(x=>`<div class="task ${x.done?'done':''}"><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}" ${x.done?'checked':''}><span><label for="c-${esc(x.id)}" style="display:inline;margin:0;font-weight:600">${esc(x.text)}</label></span><span class="tag" style="flex:none">${esc(x.kind)}</span><button class="x ghost" type="button" data-del="${esc(x.id)}" aria-label="Remove ${esc(x.text)}">Remove</button></div>`).join(''):'<div class="empty">Add one or two small, specific things for today. Tap an idea above to start.</div>'}
+$('#tasks').addEventListener('change',e=>{const id=e.target.dataset.id;if(id&&D[id]){const o=Object.assign({},D[id],{done:e.target.checked});put(id,o);renderT();if(o.done)toast('Done. Notice how you feel now.')}});
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){del(b.dataset.del);renderT()}});
+
+/* ---------- help ---------- */
+$('#lines').innerHTML=LINES.map(([c,n,num,d])=>`<div class="line"><span class="small" style="color:#e6d2dc">${c} · ${n}</span><b>${/\d{3,}/.test(num)&&!num.includes('·')?`<a href="tel:${num.replace(/\s/g,'')}">${num}</a>`:num}</b><span class="small" style="color:#e6d2dc">${d}</span></div>`).join('');
+$('#sp').innerHTML=SP.map(([k,l,ph])=>`<div><label for="sp-${k}">${l}</label><textarea id="sp-${k}" placeholder="${esc(ph)}"></textarea></div>`).join('');
+const fillSP=()=>{const s=D.safety;if(!s)return;SP.forEach(([k])=>{const el=$('#sp-'+k);if(document.activeElement!==el)el.value=s[k]||''})};
+$('#safety').addEventListener('submit',e=>{e.preventDefault();const o={t:'safety',ts:Date.now()};SP.forEach(([k])=>o[k]=$('#sp-'+k).value.trim());put('safety',o);toast('Safety plan saved')});
+$('#copyplan').addEventListener('click',()=>{const txt='My safety plan\n\n'+SP.map(([k,l])=>l+':\n'+($('#sp-'+k).value.trim()||'—')).join('\n\n')+'\n\nIndia Tele-MANAS 14416 · Pakistan Umang 0311 7786264 · US 988 · UK 116 123';
+ navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Copy was blocked by the browser'))});
+
+/* ---------- boot ---------- */
+const renderAll=()=>{chat=(D.chat&&Array.isArray(D.chat.msgs))?D.chat.msgs.slice():chat;if(!busy)renderChat();renderMood();renderJ();renderT();fillSP()};
+route();renderG();renderAll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "maansathi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MaanSathi: a mental wellbeing companion website with a free AI chat (Gemini API free tier).",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
